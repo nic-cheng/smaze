@@ -28,42 +28,39 @@ module vga_display(CLOCK_50, KEY, pos_list, spacebar, VGA_R, VGA_G, VGA_B,
     wire [4:0] row;
     wire wall, write;
 
+    //MAZE MIF
     maze_draw m1(CLOCK_50, resetn, x, y, row, wall, write);
 
     //START SCREEN MIF
-    wire [39:0] start_data;
-    starter b1(CLOCK_50, spacebar, resetn, row, game, start_data);
+    wire lit;
+    starter b1(CLOCK_50, spacebar, resetn, row, game, x, lit);
 
-    wire lit = start_data[39 - x[7:2]];
-
+    //SNAKE
     wire snake;
     snake_draw s1(x, y, pos_list, snake);
     
     //STAR MIF
-
-    //position
-    wire [5:0] star_col = end_pos[10:5];
-    wire [4:0] star_row = end_pos[4:0];
-
-    wire in_star_tile = (x[7:2] == star_col) && (y[6:2] == star_row);
-
-    wire [1:0] star_dx   = x[1:0];
-    wire [1:0] star_dy   = y[1:0];
-    wire [3:0] star_addr = {star_dy, star_dx};
-
+    wire draw_star;
     wire [8:0] star_color;
-    star_rom s (
-        .address (star_addr),
-        .Q       (star_color)
-    );
-
-    wire draw_star = game & in_star_tile;
+    star_draw star(game, x, y, end_pos, draw_star, star_color);
 
     // Update final_color
-    wire [8:0] final_color = ~game     ? (lit ? 9'b000_000_000 : 9'b101_000_111) : //start
-                             snake     ? 9'b101_000_111 :
-                             draw_star ? star_color :
-                             wall      ? 9'b000_000_000 : 9'b111_111_111;
+    reg [8:0] final_color;
+    always @ (*) begin
+        if (game == 1'b0) begin
+            if (lit == 1'b1) final_color = 9'b000_000_000;
+            else final_color = 9'b101_000_111;
+        end
+        else if (snake == 1'b1)
+            final_color = 9'b101_000_111;
+        else if (draw_star == 1'b1)
+            final_color = star_color;
+        else if (wall)
+            final_color = 9'b000_000_000;
+        else
+            final_color = 9'b111_111_111;
+
+    end
 
     vga_adapter VGA (
         .resetn(KEY[0]),
@@ -84,11 +81,13 @@ module vga_display(CLOCK_50, KEY, pos_list, spacebar, VGA_R, VGA_G, VGA_B,
 
 endmodule
 
-module starter(clock, space, resetn, row, y_Q, start_data);
+module starter(clock, space, resetn, row, y_Q, x, lit);
     input clock, space, resetn;
     input [4:0] row;
     output reg y_Q;
-    output [39:0] start_data;    // one row of the title screen
+    wire [39:0] start_data;    // one row of the title screen
+    input [7:0] x;
+    output lit;
 
     wire y_D = space | y_Q;      // once set, stays set until reset
 
@@ -105,6 +104,8 @@ module starter(clock, space, resetn, row, y_Q, start_data);
         .address (row),
         .Q       (start_data)
     );
+
+    assign lit = start_data[39 - x[7:2]];
 endmodule
 
 //create maze, tell the vga adapter what colour to draw at each pixel
@@ -180,57 +181,28 @@ module snake_draw(x, y, pos_list, snake);
 
 endmodule
 
-//snake moving logic 
-// module snake_move(clock, resetn, direction, tick, pos_list);
-//     input clock, resetn;
-//     input [1:0] direction;
-//     input tick;
-//     output [32:0] pos_list; // [32:22] head, [21:11] mid, [10:0] tail
+module star_draw (game, x, y, end_pos, draw_star, star_color);
+    input game;
+    input [7:0] x;
+    input [6:0] y;
+    input [10:0] end_pos;
+    output draw_star;
 
-//     reg [10:0] head, mid, tail; //each {x[5:0], y[4:0]}
+    //position
+    wire [5:0] star_col = end_pos[10:5];
+    wire [4:0] star_row = end_pos[4:0];
 
-//     always @ (posedge clock)
-//     begin
-//         if (resetn == 1'b0)
-//         begin
-//             head <= {6'd3, 5'd1};
-//             mid  <= {6'd2, 5'd1};
-//             tail <= {6'd1, 5'd1};
-//         end
-//         else if (tick == 1'b1)
-//         begin
-//             tail <= mid;
-//             mid  <= head;
-//             case (direction)
-//                 2'b00: head <= {head[10:5] + 1'b1, head[4:0]}; //right
-//                 2'b01: head <= {head[10:5] - 1'b1, head[4:0]}; //left
-//                 2'b10: head <= {head[10:5], head[4:0] - 1'b1}; //up
-//                 2'b11: head <= {head[10:5], head[4:0] + 1'b1}; //down
-//             endcase
-//         end
-//     end
+    wire in_star_tile = (x[7:2] == star_col) && (y[6:2] == star_row);
 
-//     assign pos_list = {head, mid, tail};
-// endmodule
+    wire [1:0] star_dx   = x[1:0];
+    wire [1:0] star_dy   = y[1:0];
+    wire [3:0] star_addr = {star_dy, star_dx};
 
-module clock_counter(Clk, resetn, tick); //big counter
+    output [8:0] star_color;
+    star_rom s (
+        .address (star_addr),
+        .Q       (star_color)
+    );
 
-    input Clk, resetn;
-    reg [22:0] Q;
-    output reg tick;
-
-    always @ (*) begin
-        if (Q == 23'd4_999_999)
-            tick = 1'b1;
-        else
-            tick = 1'b0;
-    end
-
-    always @(posedge Clk) begin
-        if (tick || !resetn)
-            Q <= 23'b0;
-        else
-            Q <= Q + 1'b1;
-    end
-
+    assign draw_star = game & in_star_tile;
 endmodule

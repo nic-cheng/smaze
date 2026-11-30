@@ -143,7 +143,7 @@ def main() -> None:
     args = parser.parse_args()
 
     maze, metadata = make_maze(args.seed)
-    output_path = project_root / "maze2.mif"
+    output_path = project_root / "maze1.mif" #changed
     write_mif(output_path, maze, metadata)
     print(f"Wrote {output_path}")
 

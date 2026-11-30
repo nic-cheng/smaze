@@ -11,6 +11,7 @@ module main (CLOCK_50, SW, KEY, LEDR, PS2_CLK, PS2_DAT, VGA_R, VGA_G, VGA_B, VGA
     wire [1:0] kb_dir, snake_dir;
     wire [1:0] start_dir = 2'd3;
     wire moving, spacebar;
+    wire level;
 
     output wire [7:0] VGA_R, VGA_G, VGA_B;
     output wire VGA_HS;
@@ -71,6 +72,7 @@ module main (CLOCK_50, SW, KEY, LEDR, PS2_CLK, PS2_DAT, VGA_R, VGA_G, VGA_B, VGA
         .VGA_SYNC_N     (VGA_SYNC_N),
         .VGA_CLK        (VGA_CLK),
         .game           (game),
-        .end_pos        ({11'b10011100010})
+        .end_pos        ({11'b10011100010}),    //replace with end_pos after it is clocked
+        .level          (level)                 //new: use to help call maze_rom
     );
 endmodule

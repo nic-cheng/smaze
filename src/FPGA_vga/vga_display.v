@@ -101,6 +101,7 @@ module screen_fsm (clock, resetn, spacebar, end_reached, game, level, y_Q);
             level1:     if (end_reached) Y_D = proceed;
             proceed:    if (spacebar) Y_D = level2;
             level2:     if (end_reached) Y_D = win;
+            win:        ;
             default:    Y_D = start;
         endcase
     end // state_table
@@ -114,7 +115,7 @@ module screen_fsm (clock, resetn, spacebar, end_reached, game, level, y_Q);
     end // state_FFS
     
    assign game = (y_Q == level1) | (y_Q == level2);
-   assign level = (y_Q == level2);
+   assign level = (y_Q == proceed) | (y_Q == level2);
 
 endmodule
 
@@ -151,8 +152,8 @@ module maze_draw(clock, resetn, level, x, y, row, wall, write, maze_color);
     reg [6:0] y_;
 
     wire [39:0] row_data1, row_data2;
-    maze1_rom rom1 (.clock(clock), .address(y_[6:2]), .Q(row_data1));
-    maze2_rom rom2 (.clock(clock), .address(y_[6:2]), .Q(row_data2));
+    maze1_rom rom1 (.clock(clock), .address({1'b0, y_[6:2]}), .Q(row_data1));
+    maze2_rom rom2 (.clock(clock), .address({1'b0, y_[6:2]}), .Q(row_data2));
 
     wire [39:0] row_data = level ? row_data2 : row_data1;
 

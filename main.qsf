@@ -882,8 +882,6 @@ set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 
 set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
 
 set_global_assignment -name VERILOG_FILE src/timer.v
-set_global_assignment -name VERILOG_FILE src/audio/avconf/I2C_Controller.v
-set_global_assignment -name VERILOG_FILE src/audio/avconf/avconf.v
 set_global_assignment -name VERILOG_FILE src/clock_counter.v
 set_global_assignment -name VERILOG_FILE src/FPGA_vga/other_roms.v
 set_global_assignment -name VERILOG_FILE src/FPGA_vga/star_rom.v
@@ -900,17 +898,6 @@ set_global_assignment -name VERILOG_FILE src/game_logic/snake.v
 set_global_assignment -name VERILOG_FILE src/keyboard/top.v
 set_global_assignment -name VERILOG_FILE src/keyboard/kb_interface.v
 set_global_assignment -name VERILOG_FILE src/keyboard/kb_demo.v
-set_global_assignment -name VERILOG_FILE src/audio/audio_interface.v
-set_global_assignment -name VERILOG_FILE src/audio/Audio_Controller/Audio_Controller.v
-set_global_assignment -name VERILOG_FILE src/audio/Audio_Controller/Altera_UP_SYNC_FIFO.v
-set_global_assignment -name VERILOG_FILE src/audio/Audio_Controller/Altera_UP_Audio_Bit_Counter.v
-set_global_assignment -name VERILOG_FILE src/audio/Audio_Controller/Altera_UP_Audio_Out_Serializer.v
-set_global_assignment -name VERILOG_FILE src/audio/Audio_Controller/Audio_Clock.v
-set_global_assignment -name VERILOG_FILE src/audio/Audio_Controller/Altera_UP_Clock_Edge.v
-set_global_assignment -name VERILOG_FILE src/audio/Audio_Controller/Altera_UP_Audio_In_Deserializer.v
-set_global_assignment -name VERILOG_FILE src/Audio_Demo/avconf/avconf.v
-set_global_assignment -name VERILOG_FILE src/Audio_Demo/avconf/I2C_Controller.v
-set_global_assignment -name MIF_FILE src/audio/success_tone.mif
 set_global_assignment -name VERILOG_FILE src/main.v
 set_global_assignment -name SOURCE_FILE db/main.cmp.rdb
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

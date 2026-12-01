@@ -60,12 +60,12 @@ set_location_assignment PIN_H7 -to AUD_BCLK
 set_location_assignment PIN_J7 -to AUD_DACDAT
 set_location_assignment PIN_H8 -to AUD_DACLRCK
 set_location_assignment PIN_G7 -to AUD_XCK
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_ADCDAT -entity DE1_SoC
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_ADCLRCK -entity DE1_SoC
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_BCLK -entity DE1_SoC
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_DACDAT -entity DE1_SoC
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_DACLRCK -entity DE1_SoC
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_XCK -entity DE1_SoC
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_ADCDAT -entity main
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_ADCLRCK -entity main
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_BCLK -entity main
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_DACDAT -entity main
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_DACLRCK -entity main
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_XCK -entity main
 set_location_assignment PIN_AF14 -to CLOCK_50
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to CLOCK_50 -entity DE1_SoC
 set_location_assignment PIN_AA16 -to CLOCK2_50
@@ -156,8 +156,8 @@ set_location_assignment PIN_AA12 -to FAN_CTRL
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to FAN_CTRL -entity DE1_SoC
 set_location_assignment PIN_J12 -to FPGA_I2C_SCLK
 set_location_assignment PIN_K12 -to FPGA_I2C_SDAT
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to FPGA_I2C_SCLK -entity DE1_SoC
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to FPGA_I2C_SDAT -entity DE1_SoC
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to FPGA_I2C_SCLK -entity main
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to FPGA_I2C_SDAT -entity main
 set_location_assignment PIN_AC18 -to GPIO_0[0]
 set_location_assignment PIN_AH18 -to GPIO_0[10]
 set_location_assignment PIN_AH17 -to GPIO_0[11]
@@ -880,7 +880,7 @@ set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_RO
 set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
 set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
 set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
-set_global_assignment -name VERILOG_FILE src/FPGA_vga/start_rom.v
+set_global_assignment -name VERILOG_FILE src/FPGA_vga/other_roms.v
 set_global_assignment -name VERILOG_FILE src/FPGA_vga/star_rom.v
 set_global_assignment -name VERILOG_FILE src/FPGA_vga/maze_rom.v
 set_global_assignment -name VERILOG_FILE src/FPGA_vga/vga_adapter/vga_pll.v
@@ -895,6 +895,17 @@ set_global_assignment -name VERILOG_FILE src/game_logic/snake.v
 set_global_assignment -name VERILOG_FILE src/keyboard/top.v
 set_global_assignment -name VERILOG_FILE src/keyboard/kb_interface.v
 set_global_assignment -name VERILOG_FILE src/keyboard/kb_demo.v
+set_global_assignment -name VERILOG_FILE src/audio/audio_interface.v
+set_global_assignment -name VERILOG_FILE src/audio/Audio_Controller/Audio_Controller.v
+set_global_assignment -name VERILOG_FILE src/audio/Audio_Controller/Altera_UP_SYNC_FIFO.v
+set_global_assignment -name VERILOG_FILE src/audio/Audio_Controller/Altera_UP_Audio_Bit_Counter.v
+set_global_assignment -name VERILOG_FILE src/audio/Audio_Controller/Altera_UP_Audio_Out_Serializer.v
+set_global_assignment -name VERILOG_FILE src/audio/Audio_Controller/Audio_Clock.v
+set_global_assignment -name VERILOG_FILE src/audio/Audio_Controller/Altera_UP_Clock_Edge.v
+set_global_assignment -name VERILOG_FILE src/audio/Audio_Controller/Altera_UP_Audio_In_Deserializer.v
+set_global_assignment -name VERILOG_FILE src/Audio_Demo/avconf/avconf.v
+set_global_assignment -name VERILOG_FILE src/Audio_Demo/avconf/I2C_Controller.v
+set_global_assignment -name MIF_FILE src/audio/success_tone.mif
 set_global_assignment -name VERILOG_FILE src/main.v
 set_global_assignment -name SOURCE_FILE db/main.cmp.rdb
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

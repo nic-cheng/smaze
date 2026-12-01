@@ -1,10 +1,13 @@
-module main (CLOCK_50, SW, KEY, LEDR, PS2_CLK, PS2_DAT, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK);
+module main (CLOCK_50, SW, KEY, LEDR, PS2_CLK, PS2_DAT, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK,
+             AUD_ADCDAT, AUD_BCLK, AUD_ADCLRCK, AUD_DACLRCK, FPGA_I2C_SDAT, AUD_XCK, AUD_DACDAT, FPGA_I2C_SCLK);
     input wire CLOCK_50;
     input wire [9:0] SW;
     input wire [3:0] KEY;
 
     output wire [9:0] LEDR;
-    // assign LEDR = 10'b0;
+    assign LEDR = 10'b0;
+
+    // PS2
     inout wire PS2_CLK;
     inout wire PS2_DAT;
 
@@ -13,12 +16,18 @@ module main (CLOCK_50, SW, KEY, LEDR, PS2_CLK, PS2_DAT, VGA_R, VGA_G, VGA_B, VGA
     wire moving, spacebar;
     wire level;
 
+    // VGA
     output wire [7:0] VGA_R, VGA_G, VGA_B;
     output wire VGA_HS;
     output wire VGA_VS;
     output wire VGA_BLANK_N;
     output wire VGA_SYNC_N;
     output wire VGA_CLK;
+
+    // Audio
+    input wire AUD_ADCDAT;
+    inout wire AUD_BCLK, AUD_ADCLRCK, AUD_DACLRCK, FPGA_I2C_SDAT;
+    output wire AUD_XCK, AUD_DACDAT, FPGA_I2C_SCLK;
 
     wire game, tick;
     clock_counter cc (CLOCK_50, KEY[0], tick);
@@ -27,6 +36,21 @@ module main (CLOCK_50, SW, KEY, LEDR, PS2_CLK, PS2_DAT, VGA_R, VGA_G, VGA_B, VGA
     wire [32:0] start_pos;
     wire [10:0] end_pos;
     wire [32:0] pos_list;
+    wire exit_reached = (pos_list[32:22] == end_pos);
+
+    audio_interface #(.SAMPLE_COUNT(12000), .SAMPLE_RATE(48000), .ADDR_WIDTH(14)) audio (
+        .clock(CLOCK_50),
+        .resetn(KEY[0]),
+        .trigger(exit_reached),
+        .AUD_ADCDAT(AUD_ADCDAT),
+        .AUD_BCLK(AUD_BCLK),
+        .AUD_ADCLRCK(AUD_ADCLRCK),
+        .AUD_DACLRCK(AUD_DACLRCK),
+        .FPGA_I2C_SDAT(FPGA_I2C_SDAT),
+        .AUD_XCK(AUD_XCK),
+        .AUD_DACDAT(AUD_DACDAT),
+        .FPGA_I2C_SCLK(FPGA_I2C_SCLK)
+    );
 
     maze_metadata_rom metadata (
         .clock          (CLOCK_50),
@@ -34,8 +58,6 @@ module main (CLOCK_50, SW, KEY, LEDR, PS2_CLK, PS2_DAT, VGA_R, VGA_G, VGA_B, VGA
         .end_pos        (end_pos),
         .level          (level)
     );
-
-    assign LEDR = 10'b0;
 
     kb_interface kbi (
         .CLOCK_50   (CLOCK_50),

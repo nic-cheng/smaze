@@ -1,11 +1,8 @@
-module main (CLOCK_50, SW, KEY, LEDR, PS2_CLK, PS2_DAT, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK,
-             AUD_ADCDAT, AUD_BCLK, AUD_ADCLRCK, AUD_DACLRCK, FPGA_I2C_SDAT, AUD_XCK, AUD_DACDAT, FPGA_I2C_SCLK);
+module main (CLOCK_50, SW, KEY, PS2_CLK, PS2_DAT, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK,
+             AUD_ADCDAT, AUD_BCLK, AUD_ADCLRCK, AUD_DACLRCK, FPGA_I2C_SDAT, AUD_XCK, AUD_DACDAT, FPGA_I2C_SCLK, HEX3, HEX2, HEX1, HEX0);
     input wire CLOCK_50;
     input wire [9:0] SW;
     input wire [3:0] KEY;
-
-    output wire [9:0] LEDR;
-    assign LEDR = 10'b0;
 
     // PS2
     inout wire PS2_CLK;
@@ -29,6 +26,11 @@ module main (CLOCK_50, SW, KEY, LEDR, PS2_CLK, PS2_DAT, VGA_R, VGA_G, VGA_B, VGA
     inout wire AUD_BCLK, AUD_ADCLRCK, AUD_DACLRCK, FPGA_I2C_SDAT;
     output wire AUD_XCK, AUD_DACDAT, FPGA_I2C_SCLK;
 
+    // Timer
+    output wire [6:0] HEX3, HEX2, HEX1, HEX0;
+    timer T (CLOCK_50, ~KEY[0] | spacebar, game, HEX3, HEX2, HEX1, HEX0);
+
+    // Game
     wire game, tick;
     clock_counter cc (CLOCK_50, KEY[0], tick);
     wire snake_enable = tick & game;

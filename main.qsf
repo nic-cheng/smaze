@@ -60,14 +60,14 @@ set_location_assignment PIN_H7 -to AUD_BCLK
 set_location_assignment PIN_J7 -to AUD_DACDAT
 set_location_assignment PIN_H8 -to AUD_DACLRCK
 set_location_assignment PIN_G7 -to AUD_XCK
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_ADCDAT -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_ADCLRCK -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_BCLK -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_DACDAT -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_DACLRCK -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_XCK -entity main
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_ADCDAT
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_ADCLRCK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_BCLK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_DACDAT
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_DACLRCK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_XCK
 set_location_assignment PIN_AF14 -to CLOCK_50
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to CLOCK_50 -entity main
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to CLOCK_50
 set_location_assignment PIN_AA16 -to CLOCK2_50
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to CLOCK2_50 -entity DE1_SoC
 set_location_assignment PIN_Y26 -to CLOCK3_50
@@ -156,8 +156,8 @@ set_location_assignment PIN_AA12 -to FAN_CTRL
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to FAN_CTRL -entity DE1_SoC
 set_location_assignment PIN_J12 -to FPGA_I2C_SCLK
 set_location_assignment PIN_K12 -to FPGA_I2C_SDAT
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to FPGA_I2C_SCLK -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to FPGA_I2C_SDAT -entity main
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to FPGA_I2C_SCLK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to FPGA_I2C_SDAT
 set_location_assignment PIN_AC18 -to GPIO_0[0]
 set_location_assignment PIN_AH18 -to GPIO_0[10]
 set_location_assignment PIN_AH17 -to GPIO_0[11]
@@ -394,10 +394,10 @@ set_location_assignment PIN_AA14 -to KEY[0]
 set_location_assignment PIN_AA15 -to KEY[1]
 set_location_assignment PIN_W15 -to KEY[2]
 set_location_assignment PIN_Y16 -to KEY[3]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[0] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[1] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[2] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[3] -entity main
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[3]
 set_location_assignment PIN_V16 -to LEDR[0]
 set_location_assignment PIN_W16 -to LEDR[1]
 set_location_assignment PIN_V17 -to LEDR[2]
@@ -408,20 +408,20 @@ set_location_assignment PIN_Y19 -to LEDR[6]
 set_location_assignment PIN_W20 -to LEDR[7]
 set_location_assignment PIN_W21 -to LEDR[8]
 set_location_assignment PIN_Y21 -to LEDR[9]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[0] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[1] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[2] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[3] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[4] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[5] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[6] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[7] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[8] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[9] -entity main
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[8]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[9]
 set_location_assignment PIN_AD7 -to PS2_CLK
 set_location_assignment PIN_AE7 -to PS2_DAT
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to PS2_CLK -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to PS2_DAT -entity main
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to PS2_CLK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to PS2_DAT
 set_location_assignment PIN_AD9 -to PS2_CLK2
 set_location_assignment PIN_AE9 -to PS2_DAT2
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to PS2_CLK2 -entity DE1_SoC
@@ -436,16 +436,16 @@ set_location_assignment PIN_AE11 -to SW[6]
 set_location_assignment PIN_AC9 -to SW[7]
 set_location_assignment PIN_AD10 -to SW[8]
 set_location_assignment PIN_AE12 -to SW[9]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[0] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[1] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[2] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[3] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[4] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[5] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[6] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[7] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[8] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[9] -entity main
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[8]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[9]
 set_location_assignment PIN_H15 -to TD_CLK27
 set_location_assignment PIN_D2 -to TD_DATA[0]
 set_location_assignment PIN_B1 -to TD_DATA[1]
@@ -533,35 +533,35 @@ set_location_assignment PIN_E12 -to VGA_R[6]
 set_location_assignment PIN_F13 -to VGA_R[7]
 set_location_assignment PIN_C10 -to VGA_SYNC_N
 set_location_assignment PIN_D11 -to VGA_VS
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[0] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[1] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[2] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[3] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[4] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[5] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[6] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[7] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_BLANK_N -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_CLK -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[0] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[1] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[2] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[3] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[4] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[5] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[6] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[7] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_HS -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[0] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[1] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[2] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[3] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[4] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[5] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[6] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[7] -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_SYNC_N -entity main
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_VS -entity main
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_BLANK_N
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_CLK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_HS
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_SYNC_N
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_VS
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to HPS_CONV_USB_N -entity DE1_SoC
 set_instance_assignment -name IO_STANDARD "SSTL-15 CLASS I" -to HPS_DDR3_ADDR[0] -entity DE1_SoC
 set_instance_assignment -name IO_STANDARD "SSTL-15 CLASS I" -to HPS_DDR3_ADDR[1] -entity DE1_SoC
@@ -880,6 +880,10 @@ set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_RO
 set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
 set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
 set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+
+set_global_assignment -name VERILOG_FILE src/audio/avconf/I2C_Controller.v
+set_global_assignment -name VERILOG_FILE src/audio/avconf/avconf.v
+set_global_assignment -name VERILOG_FILE src/clock_counter.v
 set_global_assignment -name VERILOG_FILE src/FPGA_vga/other_roms.v
 set_global_assignment -name VERILOG_FILE src/FPGA_vga/star_rom.v
 set_global_assignment -name VERILOG_FILE src/FPGA_vga/maze_rom.v

@@ -53,7 +53,7 @@ module main (CLOCK_50, SW, KEY, LEDR, PS2_CLK, PS2_DAT, VGA_R, VGA_G, VGA_B, VGA
     );
 
     maze_metadata_rom metadata (
-        .clock          (CLOCK_50),
+        .CLOCK_50       (CLOCK_50),
         .start_pos      (start_pos),
         .end_pos        (end_pos),
         .level          (level)
@@ -78,9 +78,9 @@ module main (CLOCK_50, SW, KEY, LEDR, PS2_CLK, PS2_DAT, VGA_R, VGA_G, VGA_B, VGA
         .start_pos      (start_pos),
         .start_dir      (start_dir),
         .kb_dir         (kb_dir),
-        .level          (level)
+        .level          (level),
         .pos_list       (pos_list),
-        .snake_dir      (snake_dir),
+        .snake_dir      (snake_dir)
     );
 
     vga_display vga(

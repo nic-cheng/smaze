@@ -50,8 +50,7 @@ module audio_interface #(
             trigger_d <= trigger;
             sample_valid <= 1'b0;
 
-            // A rising trigger starts one playback. Holding trigger high does
-            // not restart it; a later exit can trigger again after it falls.
+            // Start on trigger posedge if not playing
             if (trigger && !trigger_d && !playing) begin
                 playing <= 1'b1;
                 sample_address <= 0;

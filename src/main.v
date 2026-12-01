@@ -71,16 +71,16 @@ module main (CLOCK_50, SW, KEY, LEDR, PS2_CLK, PS2_DAT, VGA_R, VGA_G, VGA_B, VGA
     );
 
     snake s (
-        .clock      (CLOCK_50),
-        .resetn     (KEY[0] & game & ~spacebar),
-        .move_enable(snake_enable),
-        .enable     (moving),
-        .start_pos  (start_pos),
-        .start_dir  (start_dir),
-        .kb_dir     (kb_dir),
-        .pos_list   (pos_list),
-        .snake_dir  (snake_dir),
-        .level      (level)
+        .CLOCK_50       (CLOCK_50),
+        .resetn         (KEY[0] & game & ~spacebar),
+        .snake_enable   (snake_enable),
+        .moving         (moving),
+        .start_pos      (start_pos),
+        .start_dir      (start_dir),
+        .kb_dir         (kb_dir),
+        .level          (level)
+        .pos_list       (pos_list),
+        .snake_dir      (snake_dir),
     );
 
     vga_display vga(
